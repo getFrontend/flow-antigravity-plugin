@@ -1,0 +1,13 @@
+# Operating System
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local production outputs & temporary storyboards
+outputs/
+*.tmp
+*.log
+
+# Editor / IDE caches
+.vscode/
+.idea/

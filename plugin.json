@@ -10,7 +10,9 @@
     "Assemble my generated Google Flow clips into a Scene, extend the finale, and download the finished video"
   ],
   "author": {
-    "name": "flow-antigravity-plugin contributors"
+    "name": "getFrontend",
+    "url": "https://github.com/getFrontend"
   },
-  "homepage": "https://flow.google.com"
+  "homepage": "https://github.com/getFrontend/flow-antigravity-plugin",
+  "repository": "https://github.com/getFrontend/flow-antigravity-plugin"
 }

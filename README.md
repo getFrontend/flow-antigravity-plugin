@@ -58,7 +58,13 @@
 
 ### Встановлення
 
-**Windows (PowerShell — рекомендовано):**
+**З GitHub (найшвидший спосіб):**
+
+```bash
+agy plugin install https://github.com/getFrontend/flow-antigravity-plugin
+```
+
+**Локальне встановлення — Windows (PowerShell):**
 
 ```powershell
 # 1. Перевірити цілісність маніфесту, навичок і посилань
@@ -123,7 +129,13 @@ Built for **Free** (50 credits/day, expiring daily), **Google AI Plus** (250/mon
 
 ### Installation
 
-**Windows (PowerShell):**
+**From GitHub (Recommended):**
+
+```bash
+agy plugin install https://github.com/getFrontend/flow-antigravity-plugin
+```
+
+**Local Development — Windows (PowerShell):**
 
 ```powershell
 .\scripts\validate-plugin.ps1

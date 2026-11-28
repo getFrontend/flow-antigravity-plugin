@@ -6,7 +6,13 @@
 
 ## Крок 1. Встановіть плагін
 
-### На Windows (PowerShell)
+### З GitHub (найшвидший спосіб)
+
+```bash
+agy plugin install https://github.com/getFrontend/flow-antigravity-plugin
+```
+
+### Локально на Windows (PowerShell)
 
 Відкрийте термінал у директорії проєкту `flow-antigravity-plugin` і виконайте:
 

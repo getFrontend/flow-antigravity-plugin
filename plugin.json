@@ -1,8 +1,8 @@
 {
   "name": "flow-antigravity-plugin",
   "displayName": "Google Flow Studio",
-  "version": "1.1.0",
-  "description": "Tier-aware Google Flow (flow.google.com) studio plugin for Antigravity's built-in browser: supports Free, Plus, Pro, and Ultra plans with credit budget guards, storyboard planning, Character & Ingredient libraries, Omni/Veo batch generation, specialized audio skills (studio voiceover, strict SFX-only, native Ukrainian audio for Omni 1.2 Flash), Scene editing, Flow Tools, and live UI sync.",
+  "version": "1.2.0",
+  "description": "Tier-aware Google Flow (flow.google.com) studio plugin for Antigravity's built-in browser: supports Free, Plus, Pro, and Ultra plans with credit budget guards, storyboard planning, standalone Nano Banana image generation, Character & Ingredient libraries, Omni/Veo video generation, specialized audio skills (studio voiceover, strict SFX-only, native Ukrainian audio), Scene editing, Flow Tools, and live UI sync.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
     "Check my Google Flow plan tier and credit balance, then plan a 4-shot storyboard that fits my budget",

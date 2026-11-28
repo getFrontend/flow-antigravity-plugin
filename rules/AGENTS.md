@@ -10,7 +10,7 @@ These rules are active whenever the user creates, inspects, edits, or exports me
 - Give the `browser` subagent **semantic UI instructions** (visible button labels, menu items, visual checks) rather than brittle CSS/XPath selectors.
 - **Localized UI Support (English & Ukrainian)**: Users may run Google Flow in Ukrainian (`uk`) or English (`en`). Always match controls semantically in the active UI language — for example:
   - Sidebar navigation: `All media` / `Усі медіафайли`, `Images` / `Зображення`, `Videos` / `Відео`, `Characters` / `Персонажі`, `Scenes` / `Сцени`, `Uploads` / `Додані файли`, `Library` / `Бібліотека`, `Tools` / `Інструменти`, `Create tool` / `Створити інструмент`, `Trash` / `Кошик`
-  - Prompt & composer: `"What do you want to create?"` / `"Що ви хочете створити?"`, `Frames` / `Кадри` (`Start` / `Початок`, `End` / `Кінець`), `Ingredients` / `Інгредієнти`
+  - Prompt & composer: `"What do you want to create?"` / `"Що ви хочете створити?"`, `Frames` / `Кадри` (`Start` / `Початок`, `End` / `Кінець`), `Ingredients` / `Інгредієнти`, `Thinking level` / `Рівень міркування` (`Low` / `Низький рівень`, `Medium` / `Середній рівень`, `High` / `Високий рівень` — `Дуже ретельно`, present **only** on `Nano Banana 2.1`)
   - Duration, Credits & Deprecation: `Length` / `Довжина`, `"Generating will use <N> credits"` / `"Для створення буде використано стільки кредитів: <N>"`, `"Leaving <Date>"` / `"Буде вилучено <дата>"`
   - Timeline actions: `Add clip` / `Додати кліп`, `Extend` / `Подовжити`, `Retry` / `Повторити`, `Auto-trim` / `Обрізати автоматично`
 
@@ -30,7 +30,7 @@ Before asking the user to sign in — and before committing to any paid or tier-
 
 Google Flow features vary across **Free**, **Google AI Plus**, **Google AI Pro**, and **Google AI Ultra** plans. Never assume an Ultra subscription:
 
-- **Live Credit Verification**: Always read the live **`Generating will use <N> credits`** indicator in Flow's `Settings trigger` popover before launching a generation. Never assume a model costs 0 credits (for example, `Veo 3.1 - Lite [Lower Priority]` and `Nano Banana 2.1` zero-credit perks are tier-dependent).
+- **Live Credit Verification**: Always read the live **`Generating will use <N> credits`** indicator in Flow's `Settings trigger` popover before launching a generation. Never assume a model costs 0 credits without reading the live indicator (for example, `Veo 3.1 - Lite [Lower Priority]` is Ultra-only; meanwhile, on **Pro**, all three `Nano Banana` image models currently show **`0 credits`** even at `x4` and `High` thinking level — verify live, and when `0 credits`, `x4` exploration is free).
 - **4K Upscaling is Ultra-Only & >10s Export Check**:
   - Default local export resolution is **`1080p Upscaled`** (0 credits for standard 1–10s clips on Plus/Pro/Ultra; always verify the live Download submenu label for clips longer than 10s) or **`720p Original size`** (0 credits).
   - **`4K Upscaled`** (50 credits for 1–10s clips; +5 credits per extra second beyond 10s) is restricted to **Google AI Ultra**.

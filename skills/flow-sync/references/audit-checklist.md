@@ -5,6 +5,7 @@
   - `Omni 1.2 Flash` `x1` · `15 с`: **`360p = 20 credits`**, **`720p = 60 credits`**.
   - `Extend` / `Подовжити` (`10 с`): **`30 credits`**; **max 2 extensions per clip (~35s total)**, after which `Подовжити` greys out while `+ Додати кліп` remains active.
   - Inline video editing blocked past **15s** (`"Не можна редагувати відео тривалістю понад 15 с... Обрізати автоматично"`).
+  - Exact `PRO` Image settings (`Зображення`): 5 aspect ratios (`16:9`, `4:3`, `1:1`, `3:4`, `9:16`); 3 models (`Nano Banana Pro`, `Nano Banana 2 Lite`, `Nano Banana 2.1`) — **all 3 show `0 credits` even at `x4`** (`Для створення буде використано стільки кредитів: 0`); `Рівень міркування` (`Низький рівень` / `Середній рівень` / `Високий рівень` — `Дуже ретельно`) appears **only** on `Nano Banana 2.1`.
   - Exact `PRO` Video Model dropdown (5 entries; **`Veo 3.1 - Lite [Lower Priority]` is NOT shown on PRO / Ultra-only**): `Omni 1.2 Flash`, `Omni 1.1 Flash` (`Буде вилучено 5 груд.`), `Veo 3.1 - Lite`, `Veo 3.1 - Fast` (`Буде вилучено 5 груд.`), `Veo 3.1 - Quality` (`Буде вилучено 5 груд.`).
   - Verified Ukrainian UI labels: sidebar (`Усі медіафайли`, `Зображення`, `Відео`, `Персонажі`, `Сцени`, `Додані файли`, `Бібліотека`, `Інструменти`, `Створити інструмент`, `Кошик`, `Згорнути`), composer (`Кадри` with `Початок` ⇄ `Кінець`, `Інгредієнти`, `Довжина`, `Що ви хочете створити?`, `Для створення буде використано стільки кредитів: <N>`), timeline (`Додати кліп`, `Подовжити`, `Повторити`).
 - **Recent Milestones Tracked**:

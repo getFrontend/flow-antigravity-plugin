@@ -37,7 +37,7 @@ Extract parameters from the user's request (ask concise clarifying questions onl
     - Plan a **base clip up to `15s`** (60 cr at 720p), followed by **at most 2 `Extend` (`Подовжити`) hops of `3s–10s` each** (`+10s = 30 cr` each, max **~35s / 120 cr** per clip). After 2 extensions, `Extend` becomes disabled.
     - If a continuous sequence must exceed **35 seconds**, split it into a **Part A** (≤35s) and **Part B** linked via **`Save frame` -> new `Frames` (`Кадри`) clip -> `+ Add clip` (`+ Додати кліп`)** in the Scene timeline.
     - **Inline-Edit Rule**: Schedule any inline video edit on a clip **before** extending it past 15s (Flow disables inline editing on clips >15s).
-  - **Image Ingredients**: `Nano Banana 2.1` (default, `Thinking level: Medium`), `Nano Banana 2 Lite` (lightweight), or `Nano Banana Pro` (complex layout/typography).
+  - **Image Ingredients**: `Nano Banana 2.1` (default, **only** model with `Thinking level` / `Рівень міркування`: `Low`/`Medium`/`High` — `High` recommended when `0 credits`), `Nano Banana Pro` (photorealism/posters, no Thinking level toggle), or `Nano Banana 2 Lite` (fast drafts, no Thinking level toggle). All 3 image models currently show **`0 credits` on Pro/Ultra** even at `x4`.
   - Avoid defaulting to models flagged `Leaving <Date>` in Flow's model picker.
 - **Local Reference Files**: Any character art, product photos, logos, or start/end frames already on disk.
 - **Autonomy Mode**: Detect `auto` mode cues in any language (Ukrainian, Russian, English, etc.) or default to `checkpoint`.

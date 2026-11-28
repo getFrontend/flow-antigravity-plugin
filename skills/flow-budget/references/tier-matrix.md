@@ -11,20 +11,21 @@ Use this reference to tailor production plans, export settings, and credit budge
 | **Default Safe Export** | `720p Original` / `270p GIF` | `1080p Upscaled` (0 cr for 1–10s; check live label if >10s) | `1080p Upscaled` (0 cr for 1–10s; check live label if >10s) | `1080p Upscaled` (0 cr for 1–10s; check live label if >10s) |
 | **`4K Upscaled` Export** | Locked (Ultra only) | Locked (Ultra only) | Locked (Ultra only) | Available (50 cr for 1–10s, +5 cr/sec after) |
 | **Video Models Available** | `Omni 1.2 Flash`, `Veo 3.1 - Lite` *(check live picker)* | `Omni 1.2 Flash`, `Veo 3.1 - Lite` *(check live picker)* | `Omni 1.2 Flash`, `Veo 3.1 - Lite` *(no `[Lower Priority]` on Pro; 3 legacy models retiring Dec 5)* | `Omni 1.2 Flash`, `Veo 3.1 - Lite`, **`Veo 3.1 - Lite [Lower Priority]`** *(frequently 0 cr)* |
-| **Zero-Credit Perks** | `Create tool` (0 cr) | `Create tool` (0 cr) | `Create tool` (0 cr); verify model costs live | `Create tool` (0 cr), `Veo 3.1 - Lite [Lower Priority]` & `Nano Banana 2.1` frequently 0 cr |
+| **Zero-Credit Perks** | `Create tool` (0 cr); verify image models live | `Create tool` (0 cr); verify image models live | `Create tool` (0 cr) + **all 3 `Nano Banana` image models (`2.1` / `Pro` / `2 Lite`, up to `x4`) verified `0 cr` live** | `Create tool` (0 cr), `Nano Banana` image models (`0 cr`), `Veo 3.1 - Lite [Lower Priority]` frequently `0 cr` |
 | **`Omni 1.2 Flash` Base Length** | **3–10s** (1s increments) | **3–15s** (1s increments) | **3–15s** (1s increments) | **3–15s** (1s increments) |
 | **`Omni Extend` (`Подовжити`)** | +3–10s per hop (max 2 hops per clip) | +3–10s per hop (**max 2 hops / ~35s per clip**) | +3–10s per hop (**max 2 hops / ~35s per clip**) | +3–10s per hop (**max 2 hops / ~35s per clip**) |
 
-## 2. Live-Calibrated Credit Benchmarks (`Omni 1.2 Flash`, Observed 2026-11-28)
+## 2. Live-Calibrated Credit Benchmarks (`PRO` Account, Observed 2026-11-28)
 
 Always verify live numbers inside Flow (`Generating will use <N> credits` / `Для створення буде використано стільки кредитів: <N>`), as Google adjusts pricing periodically:
 
-| Action (`x1` output) | Resolution & Length | Observed Credits | Notes |
+| Action | Model, Resolution & Settings | Observed Credits | Notes |
 | :--- | :--- | :--- | :--- |
-| **Base Draft Shot** | `360p · 15s` | **20 credits** | **3× cheaper** than 720p — ideal for blocking & timing on Pro/Plus |
-| **Base Hero Shot** | `720p · 15s` | **60 credits** | Max base length on Plus/Pro/Ultra (~4 cr/s) |
-| **Single Extension (`Extend` / `Подовжити`)** | `+10s` | **30 credits** | Max duration per extension hop (~3 cr/s) |
-| **Max Extended Single Clip (`15s + 10s + 10s`)** | `720p · 35s` | **120 credits** | `60 + 30 + 30`; after 2 extensions, `Extend` / `Подовжити` greys out |
+| **Still Image Generation (`x1`–`x4`)** | `Nano Banana 2.1` (`Низький`/`Середній`/`Високий рівень`), `Nano Banana Pro`, `Nano Banana 2 Lite` | **0 credits** | Verified `0 cr` on **Pro** even at `x4` + `Високий рівень`; `Thinking level` exists **only** on `Nano Banana 2.1` |
+| **Base Video Draft (`x1`)** | `Omni 1.2 Flash · 360p · 15s` | **20 credits** | **3× cheaper** than 720p — ideal for blocking & Ukrainian audio pre-checks on Pro/Plus |
+| **Base Hero Video (`x1`)** | `Omni 1.2 Flash · 720p · 15s` | **60 credits** | Max base length on Plus/Pro/Ultra (~4 cr/s) |
+| **Single Extension (`Extend` / `Подовжити`)** | `Omni 1.2 Flash · +10s` | **30 credits** | Max duration per extension hop (~3 cr/s) |
+| **Max Extended Single Clip (`15s + 10s + 10s`)** | `Omni 1.2 Flash · 720p · 35s` | **120 credits** | `60 + 30 + 30`; after 2 extensions, `Extend` / `Подовжити` greys out |
 | **Continuation Past 35s** | `Save frame` + new `Frames` clip + `+ Add clip` | New base cost (20 or 60 cr) | Bypasses the 2-extend per-clip cap cleanly inside the Scene timeline |
 
 > **Hard Editor Limit (>15s)**: Inline video editing is disabled on clips longer than **15 seconds** (Flow shows an `Auto-trim` / `Обрізати автоматично` prompt). Always run inline edits on the ≤15s base clip *before* extending.

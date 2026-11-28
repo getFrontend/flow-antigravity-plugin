@@ -27,10 +27,11 @@
   * **Free:** `50 кредитів/день` *(згорають щодня)* · **Plus:** `250/міс` · **Pro:** `1 000/міс` · **Ultra:** `10 000–25 000/міс`.
   * На тарифах **Pro / Plus / Free** за замовчуванням використовується експорт **`1080p Upscaled`** (або `720p Original`). Якщо запитати Ultra-ексклюзив `4K Upscaled` без підписки Ultra — агент заздалегідь попередить і запропонує `1080p`.
   * Знає реальний набір моделей на Pro (на Pro відсутня Ultra-опція `Veo 3.1 - Lite [Lower Priority]`) і завжди зчитує точну ціну прямо з Flow (*«Для створення буде використано стільки кредитів: N»*).
-* **Калібровані ліміти `Omni 1.2 Flash`:**
-  * Базова генерація `15 с` (`x1`): **`360p = 20 кредитів`** (у 3× дешевше для чернеток), **`720p = 60 кредитів`**.
-  * Продовження `Подовжити` (`Extend`, `+10 с`): **`30 кредитів`**, максимум **2 рази на один кліп (~35 с / 120 кредитів у 720p)**; далі — безшовна склейка через `Save frame → Кадри → + Додати кліп`.
-  * Захист від блокування редагування `>15 с`: усі текстові inline-правки плануються **до** продовження, а кнопку `Обрізати автоматично` агент ніколи не натискає без вашої згоди.
+* **Калібровані ліміти відео й зображень (`PRO`):**
+  * **Зображення (`Nano Banana 2.1`, `Pro`, `2 Lite`):** на тарифі **Pro** усі 3 моделі коштують **`0 кредитів`** навіть при **`x4`** та **`Високий рівень` (`Дуже ретельно`)**! Перемикач `Рівень міркування` є лише у `Nano Banana 2.1`.
+  * **Відео `Omni 1.2 Flash` (`15 с`, `x1`):** **`360p = 20 кредитів`** (у 3× дешевше для чернеток), **`720p = 60 кредитів`**.
+  * **Продовження `Подовжити` (`Extend`, `+10 с`):** **`30 кредитів`**, максимум **2 рази на один кліп (~35 с / 120 кредитів у 720p)**; далі — безшовна склейка через `Save frame → Кадри → + Додати кліп`.
+  * **Захист від блокування редагування `>15 с`:** усі текстові inline-правки плануються **до** продовження, а кнопку `Обрізати автоматично` агент ніколи не натискає без вашої згоди.
 * **Жорсткий ліміт бюджету (`Max Budget`) та відновлення батчів:**
   * Укажіть ліміт витрат (наприклад, *«ліміт 150 кредитів»*) — навіть в авто-режимі агент зупиниться до перевищення бюджету.
   * У `storyboard.md` зберігається статус кожного шоту та витрачені кредити, тож перервану пакетну генерацію можна продовжити з місця зупинки.
@@ -41,11 +42,12 @@
 ### Склад плагіна
 
 * **Правила (`rules/AGENTS.md`)** — завжди активний регламент роботи браузера, перевірки тарифу/авторизації, захисту 4K, ліміту бюджету `Max Budget` та обов'язкових пауз на Google Sign-In / CAPTCHA / оплаті.
-* **10 модульних навичок (`skills/`):**
+* **11 модульних навичок (`skills/`):**
 
 | Навичка | Призначення | Витрата кредитів |
 | :--- | :--- | :--- |
 | **`flow-budget`** | Перевіряє тариф (`Free`/`Plus`/`Pro`/`Ultra`), баланс кредитів, актуальність моделей і оцінює бюджет `storyboard.md`. | **0 кредитів** |
+| **`flow-image`** | Самостійна студія зображень (`Зображення`): `Nano Banana 2.1` (`Рівень міркування`: Низький/Середній/Високий), `Nano Banana Pro`, `2 Lite`, 5 форматів (`16:9`–`9:16`), українська/англійська типографіка, референси та `x4` вибір. | **0 кредитів на Pro/Ultra** *(навіть `x4`)* |
 | **`flow-director`** | Перетворює ідею чи сценарій на структурований `storyboard.md` з персонажами, інгредієнтами, рухами камери, аудіорежимом та бюджетом. | **0 кредитів** |
 | **`flow-ingredients`** | Створює/відкриває проєкти, колекції (`Бібліотека`), `Персонажі` (6 архетипів), завантажує локальні файли та генерує `Nano Banana` зображення. | 0 за завантаження; жива перевірка для генерації |
 | **`flow-generate`** | Запускає одиночну або пакетну генерацію відео (`Omni 1.2 Flash`, `Veo 3.1`), робить візуальний QC, повторні спроби та безпечне завантаження (`1080p` за замовчуванням). | Жива перевірка + ліміт `Max Budget` |
@@ -88,7 +90,7 @@ ln -s "$(pwd)" ~/.gemini/config/plugins/flow-antigravity-plugin
 
 * 📖 **[Швидкий старт (`docs/uk/quickstart.md`)](./docs/uk/quickstart.md)** — від встановлення до першого відео на Pro або Ultra
 * 💳 **[Тарифи та кредити (`docs/uk/tiers-and-credits.md`)](./docs/uk/tiers-and-credits.md)** — Free / Plus (250) / Pro (1 000) / Ultra, реальна ціна `20 / 60 / 30`, ліміт 35 с і захист 4K
-* 🧩 **[Довідник навичок (`docs/uk/skills-reference.md`)](./docs/uk/skills-reference.md)** — опис усіх 10 навичок і приклади запитів українською
+* 🧩 **[Довідник навичок (`docs/uk/skills-reference.md`)](./docs/uk/skills-reference.md)** — опис усіх 11 навичок і приклади запитів українською
 * 🎬 **[Гайд із промптингу (`docs/uk/prompting-guide.md`)](./docs/uk/prompting-guide.md)** — формула кінематографічного промпту, рухи камери та українські діалоги
 * 🎙️ **[Аудіо, озвучка та SFX (`docs/uk/audio-guide.md`)](./docs/uk/audio-guide.md)** — дикторський войсовер, режим строго без голосу та чиста українська доріжка в `Omni 1.2 Flash`
 
@@ -115,17 +117,18 @@ Built for **Free** (50 credits/day, expiring daily), **Google AI Plus** (250/mon
 ### Included Components
 
 * **Operating Rules (`rules/AGENTS.md`)**: Direct `https://flow.google.com/` browser delegation, session reuse (`send_message`), Fast-Path Auth + Tier Check, bilingual EN/UK UI label mapping, Checkpoint vs. Full-Auto modes, `Max Budget` guard, hard pauses (Sign-In, CAPTCHA, `PAYMENT_REQUIRED`), and sandboxed local file staging/archival.
-* **10 Modular Skills (`skills/`)**:
+* **11 Modular Skills (`skills/`)**:
   1. **`flow-budget`** *(0 credits)* — Inspect live account tier, credits, model availability, and estimate storyboard costs.
-  2. **`flow-director`** *(0 credits)* — Plan resumable, tier-aware `storyboard.md` productions with Ingredients, prompts, audio modes, and extension chains.
-  3. **`flow-ingredients`** — Manage projects, Collections, Characters (6 archetypes), local uploads, and `Nano Banana` Image Ingredients.
-  4. **`flow-generate`** — Render single/batch video shots (`Omni 1.2 Flash`, `Veo 3.1`), run visual QC, recover from errors, and export safely by tier.
-  5. **`flow-scene-builder`** — Sequence clips in `Scenes`, perform `≤15s` inline edits, run up to 2×10s `Extend` hops or `Save frame` → `+ Add clip` continuations past 35s, and archive finished videos locally.
-  6. **`flow-audio-voiceover`** — Direct professional studio voiceover & narrator tracks (off-screen silence guards, consistent Voice Profile, music/SFX ducking, duration-calibrated scripts).
-  7. **`flow-audio-sfx-only`** — Engineer strictly zero-voiceover pure Foley, diegetic SFX, and ambient soundscapes (blocks hallucinated chatter, narration, and radio speech).
-  8. **`flow-audio-ukrainian`** — Generate clean, accent-accurate native Ukrainian (`uk-UA`) audio for `Omni 1.2 Flash` (Russian/English accent guards, Cyrillic brand transcription, number expansion, syllable timing, and 20-credit `360p` audio pre-checks).
-  9. **`flow-tools`** — Operate `Explore tools` (`Templates`, `Community`, `My Tools`) and build zero-credit custom mini-apps in `Create tool`.
-  10. **`flow-sync`** *(manual `/flow-sync`, 0 credits)* — Read-only 7-surface live Flow audit and bilingual docs sync.
+  2. **`flow-image`** *(0 credits on Pro/Ultra, even at `x4`)* — Standalone Image Studio (`Nano Banana 2.1` with Thinking level `Low`/`Medium`/`High`, `Nano Banana Pro`, `2 Lite`, 5 ratios `16:9`–`9:16`, Ukrainian/English typography, reference-guided edits, visual QC & download).
+  3. **`flow-director`** *(0 credits)* — Plan resumable, tier-aware `storyboard.md` productions with Ingredients, prompts, audio modes, and extension chains.
+  4. **`flow-ingredients`** — Manage projects, Collections, Characters (6 archetypes), local uploads, and reusable video Ingredients.
+  5. **`flow-generate`** — Render single/batch video shots (`Omni 1.2 Flash`, `Veo 3.1`), run visual QC, recover from errors, and export safely by tier.
+  6. **`flow-scene-builder`** — Sequence clips in `Scenes`, perform `≤15s` inline edits, run up to 2×10s `Extend` hops or `Save frame` → `+ Add clip` continuations past 35s, and archive finished videos locally.
+  7. **`flow-audio-voiceover`** — Direct professional studio voiceover & narrator tracks (off-screen silence guards, consistent Voice Profile, music/SFX ducking, duration-calibrated scripts).
+  8. **`flow-audio-sfx-only`** — Engineer strictly zero-voiceover pure Foley, diegetic SFX, and ambient soundscapes (blocks hallucinated chatter, narration, and radio speech).
+  9. **`flow-audio-ukrainian`** — Generate clean, accent-accurate native Ukrainian (`uk-UA`) audio for `Omni 1.2 Flash` (Russian/English accent guards, Cyrillic brand transcription, number expansion, syllable timing, and 20-credit `360p` audio pre-checks).
+  10. **`flow-tools`** — Operate `Explore tools` (`Templates`, `Community`, `My Tools`) and build zero-credit custom mini-apps in `Create tool`.
+  11. **`flow-sync`** *(manual `/flow-sync`, 0 credits)* — Read-only 7-surface live Flow audit and bilingual docs sync.
 
 ### Installation
 

@@ -51,9 +51,9 @@ Always verify live cost via **`Generating will use <N> credits`** (`Для ст�
 
 | Goal | Recommended Model | Observed Cost (`x1`) & Notes |
 | :--- | :--- | :--- |
-| **Image Ingredients / Character Sheets** | `Nano Banana 2.1` (`Thinking: Medium`) | Best default balance of speed and fidelity |
-| **Lightweight Image Drafts** | `Nano Banana 2 Lite` | Faster, lower-cost exploration |
-| **Typography / Complex Layouts** | `Nano Banana Pro` (`Thinking: High`) | Best for posters, signage, dense compositions |
+| **Image Ingredients / Character Sheets** | `Nano Banana 2.1` (`Thinking: High` / `Високий рівень`, `x4`) | Verified **`0 cr` on Pro** (even at `x4`); **only** image model with `Thinking level` |
+| **Lightweight Image Drafts** | `Nano Banana 2 Lite` | Verified **`0 cr` on Pro**; fast drafts (no Thinking level toggle) |
+| **Editorial / Posters / Photorealism** | `Nano Banana Pro` | Verified **`0 cr` on Pro**; rich texture & art direction (no Thinking level toggle) |
 | **Video Blocking & Timing Drafts** | `Omni 1.2 Flash` (`360p`, `x1`) or `Veo 3.1 - Lite` (`x1`) | **`360p · 15s = 20 cr`** (3× cheaper than 720p!) |
 | **Hero / Long Base Shots (up to 15s)** | `Omni 1.2 Flash` (`720p`, `3s–15s` on Plus/Pro/Ultra; `3s–10s` on Free) | **`720p · 15s = 60 cr`**; 1-second slider increments |
 | **Continuous Extensions (up to 35s)** | `Omni Extend` (`+3s` to `+10s`, **max 2 hops per clip**) | **`+10s = 30 cr`**; `15s + 10s + 10s = 35s (120 cr)`. For >35s, use `Save frame` -> new `Frames` clip + `+ Add clip` |

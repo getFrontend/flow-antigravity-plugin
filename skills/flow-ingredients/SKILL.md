@@ -59,7 +59,7 @@ Send semantic steps to the same `browser` subagent:
   3. Rename uploaded cards via `More options` -> **`Rename`** so `@handle` lookup is unambiguous, and confirm they appear in `All media` / `Усі медіафайли` or `Uploads` / `Додані файли`.
 - **Generate Reusable Image Ingredients**:
   1. Verify **`Flow Agent` is OFF** (Manual Mode).
-  2. Open **`Settings trigger`** -> select **`Image` / `Зображення`** -> configure Aspect ratio (`16:9`, `4:3`, `1:1`, `3:4`, `9:16`), Model (`Nano Banana 2.1`, `Nano Banana 2 Lite`, or `Nano Banana Pro`), `Thinking level` (`Low` / `Medium` / `High`), and Output count (`x1`–`x4`; prefer `x1`–`x2` on Pro/Plus/Free).
+  2. Open **`Settings trigger`** -> select **`Image` / `Зображення`** -> configure Aspect ratio (`16:9`, `4:3`, `1:1`, `3:4`, `9:16`), Model (`Nano Banana 2.1`, `Nano Banana 2 Lite`, or `Nano Banana Pro`), `Thinking level` / `Рівень міркування` (**ONLY on `Nano Banana 2.1`**: `Low`/`Низький рівень`, `Medium`/`Середній рівень`, `High`/`Високий рівень` — skip for `Pro` and `2 Lite`), and Output count (`x4` is recommended whenever the live readout shows `0 credits`, as verified on Pro/Ultra; otherwise prefer `x1`–`x2`).
   3. Enter the prompt in `"What do you want to create?"` / `"Що ви хочете створити?"` and click **`Start generation`** (`→`).
   4. Visually inspect outputs, **`Favorite`** and **`Rename`** the cleanest pick.
 

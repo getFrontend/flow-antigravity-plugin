@@ -50,11 +50,11 @@ Instruct the `browser` subagent to configure the shot composer (without clicking
      - For **`Omni 1.2 Flash`**: `360p` (draft — **20 cr** for 15s `x1`) or `720p` (hero — **60 cr** for 15s `x1`), and `Length` / `Довжина` slider in 1-second increments — **`3s–15s`** on Google AI Plus/Pro/Ultra (**`3s–10s`** on Free). If a shot needs to exceed 15 seconds, render the initial base segment (up to 15s) here and hand off to `flow-scene-builder` for up to 2 **`+3s`–`+10s` `Extend` (`Подовжити`)** hops (~35s max per clip).
      - For **`Veo 3.1`**: `4s` / `6s` / `8s`.
    - **Output count**: `x1`–`x4` (prefer `x1`–`x2` on Pro/Plus/Free to preserve credits)
-3. Read the exact live credit readout: **`Generating will use <N> credits`** (or Ukrainian **`Для створення буде використано стільки кредитів: <N>`**).
+3. Read the exact live credit readout: **`Generating will use <N> credits`** (or Ukrainian **`Для створення буде використано стільки кредитів: <N>`**). **Re-verify mode, aspect ratio, attachments, and prompt if you switched models**, as Flow can reset composer controls on model changes.
 
 ### Step 4: Pre-Flight Budget & Checkpoint Confirmation
 
-1. **Hard Budget Cap Check (Both Modes)**: Compare `Spent Credits + live_cost` against `Max Budget`. If it would exceed `Max Budget`, **pause immediately**, report spent vs. remaining budget, and ask whether to raise the cap, reduce resolution/output count, or stop.
+1. **Hard Budget Cap Check (Both Modes)**: Compare `Spent Credits + pending_committed + live_cost` against `Max Budget` (for multi-shot batches, run `python skills/flow-budget/scripts/budget.py <cap> <committed> <available> <quotes...>` to verify both cap and live balance). If `OVER`, **pause immediately**, report spent vs. remaining budget, and ask whether to raise the cap, reduce resolution/output count, or stop.
 2. **In `checkpoint` mode**: Display a compact pre-flight table (Shot ID, Video Type, Model, Resolution/Duration, Output Count, **Exact Live Credit Cost**, Cumulative Spend / Cap, Ingredients/Frames, Prompt summary) and ask for confirmation before clicking **`Start generation`**. Remind the user they can switch to `auto` mode at any time.
 3. **In `auto` mode**: If within `Max Budget`, proceed straight to Step 5.
 
@@ -62,9 +62,9 @@ Instruct the `browser` subagent to configure the shot composer (without clicking
 
 For each shot:
 1. Attach required Ingredients (`+` / `@`) or upload staged `Start` / `End` frames.
-2. Fill `"What do you want to create?"` (or `"Що ви хочете створити?"`) and click **`Start generation`** (`→`).
-3. Wait patiently for rendering to finish (typically 30 seconds to several minutes — do not reload unless clearly frozen).
-4. Record the shot's live credit cost into `Spent Credits` in `storyboard.md` once generation starts/succeeds.
+2. Fill `"What do you want to create?"` (or `"Що ви хочете створити?"`) and click **`Start generation`** (`→`) **once** (Submit-Once rule).
+3. Record the active job card, live quote, and pending state. Wait patiently for rendering to finish (typically 30 seconds to several minutes — do not reload or double-submit; if a timeout occurs, inspect project history first before considering a retry).
+4. Reconcile and record the shot's live credit cost into `Spent Credits` in `storyboard.md` once generation completes.
 
 ### Step 6: Visual QC, Recovery & Tier-Safe Download
 

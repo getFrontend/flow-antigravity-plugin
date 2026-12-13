@@ -30,10 +30,17 @@ Instruct the `browser` subagent to check the live Flow session:
    - Watermark toggle availability/state (if present).
 3. If the user wants exact per-shot costs for specific models, open a project (or the active one), ensure **`Flow Agent` is OFF** (Manual Mode), open **`Settings trigger`**, select the target mode/model/resolution/duration/output count without clicking `Start generation`, and read **`Generating will use <N> credits`** plus any `Leaving <Date>` deprecation tags.
 
-### Step 2: Cross-Check Against Tier Capabilities
+### Step 2: Cross-Check Against Tier Capabilities & Batch Math
 
 Consult [Tier & Credit Matrix](./references/tier-matrix.md) and evaluate the user's plan or `storyboard.md`:
 
+- **Offline Batch Budget Calculator**: For multi-shot batches, verify exact integer quotes against both the task cap and live available balance using [budget.py](./scripts/budget.py):
+  ```bash
+  python skills/flow-budget/scripts/budget.py <cap> <committed> <available> <quote1> [<quote2> ...]
+  ```
+  - Exit `0` (`FITS`): planned quotes fit within both `cap` and `available` balance.
+  - Exit `1` (`OVER`): exceeds cap or balance — pause and optimize before submitting.
+  - Always reserve pending/unreconciled charges not yet reflected in `available`.
 - **4K Upscaling Check**: Flag immediately if the user requested `4K Upscaled` on a **Free, Plus, or Pro** account. Recommend **`1080p Upscaled`** (0 credits for standard 1–10s clips on paid plans) or external local upscaling after download.
 - **Model Cost Reality Check**: Replace any Ultra-specific 0-credit assumptions with the exact live `Generating will use <N> credits` values observed on the user's actual account.
 - **Duration & Deprecation Check**: Flag any shots using retiring models (`Leaving <Date>`) or clip lengths outside the tier's visible slider/duration options.

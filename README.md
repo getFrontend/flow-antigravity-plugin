@@ -27,6 +27,10 @@
   * **Free:** `50 кредитів/день` *(згорають щодня)* · **Plus:** `250/міс` · **Pro:** `1 000/міс` · **Ultra:** `10 000–25 000/міс`.
   * На тарифах **Pro / Plus / Free** за замовчуванням використовується експорт **`1080p Upscaled`** (або `720p Original`). Якщо запитати Ultra-ексклюзив `4K Upscaled` без підписки Ultra — агент заздалегідь попередить і запропонує `1080p`.
   * Знає реальний набір моделей на Pro (на Pro відсутня Ultra-опція `Veo 3.1 - Lite [Lower Priority]`) і завжди зчитує точну ціну прямо з Flow (*«Для створення буде використано стільки кредитів: N»*).
+* **Нові можливості `v1.3.0` (`Nano Banana 3`, веб-асети та захист від дублів):**
+  * **Підтримка `Nano Banana 3`** ([гайд](./skills/flow-image/references/nano-banana-3.md)) — локальні точкові правки, прозорі PNG, шари глибини (**Depth layers**) для паралаксу, редаговані SVG, точний HEX-маппінг брендів та 1K/2K/8K-роботи.
+  * **Асети для сайтів і фронтенду** ([чекліст](./skills/flow-image/references/web-assets.md)) — розрахунок `object-fit: cover` кропу під desktop/mobile, тихі зони під HTML-типографіку, `muted` autoplay + `reduced-motion` постер, перевірка розмірів і MIME.
+  * **Офлайн-калькулятор бюджету ([budget.py](./skills/flow-budget/scripts/budget.py))** + правило **`Submit once`**: перерахунок налаштувань після зміни моделі та перевірка історії проєкту при таймауті замість повторної відправки.
 * **Калібровані ліміти відео й зображень (`PRO`):**
   * **Зображення (`Nano Banana 2.1`, `Pro`, `2 Lite`):** на тарифі **Pro** усі 3 моделі коштують **`0 кредитів`** навіть при **`x4`** та **`Високий рівень` (`Дуже ретельно`)**! Перемикач `Рівень міркування` є лише у `Nano Banana 2.1`.
   * **Відео `Omni 1.2 Flash` (`15 с`, `x1`):** **`360p = 20 кредитів`** (у 3× дешевше для чернеток), **`720p = 60 кредитів`**.
@@ -46,8 +50,8 @@
 
 | Навичка | Призначення | Витрата кредитів |
 | :--- | :--- | :--- |
-| **`flow-budget`** | Перевіряє тариф (`Free`/`Plus`/`Pro`/`Ultra`), баланс кредитів, актуальність моделей і оцінює бюджет `storyboard.md`. | **0 кредитів** |
-| **`flow-image`** | Самостійна студія зображень (`Зображення`): `Nano Banana 2.1` (`Рівень міркування`: Низький/Середній/Високий), `Nano Banana Pro`, `2 Lite`, 5 форматів (`16:9`–`9:16`), українська/англійська типографіка, референси та `x4` вибір. | **0 кредитів на Pro/Ultra** *(навіть `x4`)* |
+| **`flow-budget`** | Перевіряє тариф (`Free`/`Plus`/`Pro`/`Ultra`), баланс кредитів, актуальність моделей і рахує пакетний бюджет через `budget.py`. | **0 кредитів** |
+| **`flow-image`** | Самостійна студія зображень і веб-асетів (`Зображення`): `Nano Banana 3`, `2.1`, `Pro`, `2 Lite`, 5 форматів (`16:9`–`9:16`), прозорі PNG, Depth layers, українська/англійська типографіка та `x4` вибір. | **0 кредитів на Pro/Ultra** *(навіть `x4`)* |
 | **`flow-director`** | Перетворює ідею чи сценарій на структурований `storyboard.md` з персонажами, інгредієнтами, рухами камери, аудіорежимом та бюджетом. | **0 кредитів** |
 | **`flow-ingredients`** | Створює/відкриває проєкти, колекції (`Бібліотека`), `Персонажі` (6 архетипів), завантажує локальні файли та генерує `Nano Banana` зображення. | 0 за завантаження; жива перевірка для генерації |
 | **`flow-generate`** | Запускає одиночну або пакетну генерацію відео (`Omni 1.2 Flash`, `Veo 3.1`), робить візуальний QC, повторні спроби та безпечне завантаження (`1080p` за замовчуванням). | Жива перевірка + ліміт `Max Budget` |
@@ -111,7 +115,8 @@ Built for **Free** (50 credits/day, expiring daily), **Google AI Plus** (250/mon
   * Base generation (`3–15s` on Plus/Pro/Ultra; `3–10s` on Free): **`360p · 15s = 20 credits`** (3× cheaper drafts) and **`720p · 15s = 60 credits`** (`x1`).
   * Extensions (`Extend` / `Подовжити`, `+3–10s`): **`30 credits` per `10s`**, capped at **2 extensions per clip (~35s / 120 cr at 720p)**; automatically chains longer scenes via **`Save frame` → `Frames` → `+ Add clip`**.
   * Respects Flow's hard **`>15s` inline-edit block**: schedules inline video edits *before* extending past 15s and never clicks `Auto-trim` / `Обрізати автоматично` without explicit consent.
-* **Hard Credit Budget Cap & Resumable Batches**: Set `Max Budget: <N> credits` in your prompt or `storyboard.md` to enforce a hard stop even in `auto` mode. Per-shot statuses and cumulative `Spent Credits` persist in `storyboard.md` so interrupted batches resume cleanly.
+* **Hard Credit Budget Cap, `budget.py` & Submit-Once Guard**: Set `Max Budget: <N> credits` in your prompt or `storyboard.md` to enforce a hard stop even in `auto` mode, validate batch quotes offline with [budget.py](./skills/flow-budget/scripts/budget.py), re-verify controls after model switches, and never duplicate uncertain timed-out submissions without checking project history first.
+* **`Nano Banana 3` & Website Assets**: Includes [nano-banana-3.md](./skills/flow-image/references/nano-banana-3.md) (targeted local edits, transparent PNGs, parallax depth layers, editable SVGs, HEX brand fidelity, 1K/2K/8K) and [web-assets.md](./skills/flow-image/references/web-assets.md) (responsive cover-crop math, HTML overlay quiet zones, `muted` autoplay + `reduced-motion` fallbacks).
 * **Zero-Credit Live UI Maintenance (`/flow-sync`)**: Manually audit 7 canonical surfaces of `flow.google.com` at 0 credit cost to catch new models, prune retiring ones (`Leaving <Date>` / `Буде вилучено <дата>`), and keep skills + bilingual docs in sync.
 
 ### Included Components

@@ -1,20 +1,23 @@
 ---
 name: flow-image
 description: >-
-  Generate standalone images, illustrations, product photography, posters, thumbnails,
-  UI mockups, and reference-guided visuals in Google Flow's Image mode (Зображення)
-  using Nano Banana 2.1 (with Thinking level: Low/Medium/High), Nano Banana Pro, or
-  Nano Banana 2 Lite via Antigravity's built-in browser. Supports 5 aspect ratios
-  (16:9, 4:3, 1:1, 3:4, 9:16), zero-credit x4 exploration on Pro/Ultra, Ukrainian/English
-  in-image typography, visual QC, and local download. Use whenever the user wants to
-  create or iterate on still images in Google Flow.
+  Generate standalone images, website hero/responsive assets, illustrations, product
+  photography, posters, thumbnails, transparent PNGs, depth layers, SVG/local edits,
+  and reference-guided visuals in Google Flow's Image mode (Зображення) using
+  Nano Banana 3, Nano Banana 2.1 (Thinking level: Low/Medium/High), Nano Banana Pro,
+  or Nano Banana 2 Lite via Antigravity's built-in browser. Supports 5 aspect ratios,
+  zero-credit x4 checks on Pro/Ultra, Ukrainian/English typography, visual QC, and
+  local download. Use whenever creating or editing still images or web assets in Flow.
 ---
 
-# Flow Image (Standalone AI Image & Visual Design Studio)
+# Flow Image (Standalone AI Image, `Nano Banana 3` & Web Asset Studio)
 
-Generate, refine, visually inspect, and download standalone images inside **Google Flow** (`https://flow.google.com`) using **`Image` / `Зображення`** mode through Antigravity's built-in `browser` subagent.
+Generate, edit, visually inspect, and download standalone images and website assets inside **Google Flow** (`https://flow.google.com`) using **`Image` / `Зображення`** mode through Antigravity's built-in `browser` subagent.
 
-Read [Image Prompt Craft Guide](./references/image-prompt-guide.md) when crafting photorealistic briefs, product shots, thumbnails, posters, or images with embedded Ukrainian/English typography.
+Load only the relevant reference guide(s) for the task:
+- For **`Nano Banana 3`** prompts, local edits, transparent PNGs, depth parallax layers, editable SVGs, HEX brand fidelity, and 1K/2K/8K workflows: read [Nano Banana 3 Guide](./references/nano-banana-3.md). *(Also apply its scene-first composition rules when the image model is undecided.)*
+- For **website hero/mobile slots, cover-crop math, HTML overlay quiet zones, and frontend asset verification**: read [Website Assets Guide](./references/web-assets.md).
+- For **`Nano Banana 2.1`, `Pro`, or `2 Lite`** baseline prompt formulas and Ukrainian typography: read [Image Prompt Craft Guide](./references/image-prompt-guide.md).
 
 ## Prerequisites & Shared Rules
 
@@ -37,8 +40,9 @@ Clarify or infer from the user's request:
   - `1:1` — square posts, avatars, product cards, app icons
   - `3:4` — vertical posters, portraits, book/magazine covers
   - `9:16` — Stories, Reels, Shorts, phone wallpapers, vertical video keyframes
-- **Model Selection (Calibrated to Live Flow UI)**:
-  - **`🍌 Nano Banana 2.1`** *(default flagship — **ONLY model with `Thinking level` / `Рівень міркування`**)*:
+- **Model Selection (Check Live Picker Availability First)**:
+  - **`🍌 Nano Banana 3`** *(when available in the live picker)* — newest model supporting local targeted edits, transparent PNGs, depth layers, editable SVGs, strict HEX brand mapping, and 1K/2K/8K workflows (see [Nano Banana 3 Guide](./references/nano-banana-3.md)). If a requested model is unavailable in the live picker, report that before switching.
+  - **`🍌 Nano Banana 2.1`** *(has `Thinking level` / `Рівень міркування`)*:
     - `Low` / **`Низький рівень`** — rapid rough ideation
     - `Medium` / **`Середній рівень`** — balanced everyday renders
     - `High` / **`Високий рівень`** (*`Дуже ретельно`*) — best for complex scenes, multi-object layouts, strict prompt adherence, and crisp embedded text (recommended default when live cost is `0 credits`)
@@ -61,8 +65,8 @@ Instruct the `browser` subagent:
 3. Click **`Settings trigger`** (bottom composer pill, e.g., `🍌 Nano Banana 2.1 ▭ x4`) and configure:
    - **Mode**: **`Image` / `Зображення`**
    - **Aspect ratio**: `16:9`, `4:3`, `1:1`, `3:4`, or `9:16`
-   - **Model**: `Nano Banana 2.1`, `Nano Banana Pro`, or `Nano Banana 2 Lite`
-   - **`Thinking level` / `Рівень міркування`** *(select ONLY when `Nano Banana 2.1` is active; skip for `Pro` and `2 Lite`)*: `Low` / `Низький рівень`, `Medium` / `Середній рівень`, or `High` / `Високий рівень`
+   - **Model**: `Nano Banana 3` (if exposed), `Nano Banana 2.1`, `Nano Banana Pro`, or `Nano Banana 2 Lite`. **Re-verify aspect ratio, mode, and prompt after switching models** since UI settings can reset.
+   - **`Thinking level` / `Рівень міркування`** *(select ONLY when exposed by the active model, such as `Nano Banana 2.1` or `3`; skip for `Pro` and `2 Lite`)*: `Low` / `Низький рівень`, `Medium` / `Середній рівень`, or `High` / `Високий рівень`
    - **Output count**: `x1`, `x2`, `x3`, or `x4`
 4. Read the exact live credit indicator: **`Generating will use <N> credits`** / **`Для створення буде використано стільки кредитів: <N>`**.
    - If `0 credits`: proceed directly to Step 4.

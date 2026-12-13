@@ -1,6 +1,6 @@
 # Nano Banana 3 in Google Flow
 
-Adapted from Khulan Davaajav, *The ultimate Nano Banana 3 prompting guide* (Google Cloud, December 9, 2026) and calibrated for Antigravity's `browser` subagent workflows.
+Adapted from Khulan Davaajav, [The ultimate Nano Banana 3 prompting guide](https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-nano-banana) (Google Cloud, December 9, 2026) and calibrated for Antigravity's `browser` subagent workflows.
 
 > **Live UI Rule**: Treat specific export controls (transparent PNG, layered depth planes, editable SVG, 8K upscale) as **model/UI capabilities** to verify in the live Flow interface. Never assume an option is exposed without checking the active `Settings trigger` / `Download` menu first; if an option is missing, disclose it and propose a compatible alternative.
 

@@ -15,9 +15,10 @@ description: >-
 Generate, edit, visually inspect, and download standalone images and website assets inside **Google Flow** (`https://flow.google.com`) using **`Image` / `Зображення`** mode through Antigravity's built-in `browser` subagent.
 
 Load only the relevant reference guide(s) for the task:
-- For **`Nano Banana 3`** prompts, local edits, transparent PNGs, depth parallax layers, editable SVGs, HEX brand fidelity, and 1K/2K/8K workflows: read [Nano Banana 3 Guide](./references/nano-banana-3.md). *(Also apply its scene-first composition rules when the image model is undecided.)*
-- For **website hero/mobile slots, cover-crop math, HTML overlay quiet zones, and frontend asset verification**: read [Website Assets Guide](./references/web-assets.md).
+- For **`Nano Banana 3`** prompts, local edits, transparent PNGs, **pixel-locked depth/parallax layers**, **outpainting**, **Day-to-Night / targeted relighting**, editable SVGs, HEX brand fidelity, and 1K/2K/8K workflows: read [Nano Banana 3 Guide](./references/nano-banana-3.md). *(Also apply its scene-first composition rules when the image model is undecided.)*
+- For **website hero/mobile slots, 1-sentence Style Anchors, cover-crop math, HTML overlay quiet zones, and frontend asset verification**: read [Website Assets Guide](./references/web-assets.md).
 - For **`Nano Banana 2.1`, `Pro`, or `2 Lite`** baseline prompt formulas and Ukrainian typography: read [Image Prompt Craft Guide](./references/image-prompt-guide.md).
+- For **full multi-card e-commerce product sets** (hero + Shared Style Line + packshot + lifestyle + variants + multi-ratio ads): hand off to **`flow-ecom-kit`**.
 
 ## Prerequisites & Shared Rules
 

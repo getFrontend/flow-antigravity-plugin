@@ -1,6 +1,6 @@
 # Nano Banana 3 in Google Flow
 
-Adapted from Khulan Davaajav, [The ultimate Nano Banana 3 prompting guide](https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-nano-banana) (Google Cloud, December 9, 2026) and calibrated for Antigravity's `browser` subagent workflows.
+Adapted from Khulan Davaajav, [The ultimate Nano Banana 3 prompting guide](https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-nano-banana) (Google Cloud, December 9, 2026), with layering, outpainting, and relighting prompt recipes also adapted from Apache 2.0 / MIT community patterns in [EvoLinkAI/Awesome-Nano-Banana-3-usecases-library](https://github.com/EvoLinkAI/Awesome-Nano-Banana-3-usecases-library) for native **Google Flow UI** (`browser` subagent workflows).
 
 > **Live UI Rule**: Treat specific export controls (transparent PNG, layered depth planes, editable SVG, 8K upscale) as **model/UI capabilities** to verify in the live Flow interface. Never assume an option is exposed without checking the active `Settings trigger` / `Download` menu first; if an option is missing, disclose it and propose a compatible alternative.
 
@@ -56,3 +56,35 @@ Write a coherent scene in clear English (keeping only embedded visible copy in U
 7. **High Resolution (1K / 2K / 8K) & Factual Grounding**
    - Explore compositions at standard/1K/2K resolution first and upscale only the approved winner. Always check actual pixel dimensions and credit cost before requesting large exports (e.g., 4K/8K).
    - For factual diagrams or editorial graphics: verify every name, figure, date, and attribution against authorized source material before delivery.
+
+## 3. Pixel-Lock & Layer Extraction Table (2.5D / Parallax)
+
+When splitting an approved hero image (`@master`) into aligned compositing layers or a depth map, attach `@master` as the reference and end **every** layer prompt with this exact **Position Lock**:
+
+> `Preserve the exact original framing, perspective, lighting, colors and exact pixel coordinates of the reference image - do not crop, zoom, pan, add borders, or shift anything.`
+
+| Layer | Background Mode | Core Prompt Pattern (Attach `@master`) |
+| :--- | :--- | :--- |
+| **`L1` Plate (Clean Backdrop)** | Opaque | `Output ONLY the background plate... Completely remove <list every subject AND foreground element explicitly> and seamlessly fill the occluded area.` *(Listing foreground items too prevents duplicate ghosts.)* |
+| **Subject Layer** | Transparent | `Extract ONLY <the main subject, including held objects/props>. Remove the background and foreground entirely; where <foreground> covered the subject, restore <part> naturally.` |
+| **Foreground Layer** | Transparent | `Extract ONLY <nearest foreground elements>. Remove <subject and background> completely.` |
+| **Grayscale Depth Map** | Opaque | `Output a grayscale depth map of the reference: pure white = closest to camera, pure black = farthest. Smooth continuous gradients inside each surface, crisp edges between objects, every silhouette at its exact reference position. <Describe scene depth: e.g., ground is a tilted plane brightest at bottom edge, darker toward top; feet match the brightness of the ground they stand on; plain studio backdrop is uniformly dark.> No colors, no line art, no original lighting shading, no text.` |
+| **Near-Lens Overlay (`FG`)** | Transparent | `Create a foreground overlay: draw ONLY 2–4 heavily out-of-focus <droplets / leaves / snow / feathers> very close to the camera in the <top-right and bottom-left> corners. Keep the center subject and product completely clear; everything else empty.` |
+
+## 4. Outpainting / Frame Extension Recipe (`9:16` or `16:9`)
+
+Use this 6-step order when extending a square or tight reference image (`@src`) into a vertical `9:16` poster or wide `16:9` hero banner with space for live copy:
+
+1. **Declare extension**: `Extend this <photo / illustration> into a <vertical 9:16 poster / wide 16:9 banner>.`
+2. **Lock the subject**: `Keep <face, hair, outfit, hands, product> EXACTLY as in @src — same style, colors, and relative scale, placed in the <lower-middle / right third> of the new frame.`
+3. **Reserve quiet space**: `Extend <upward / leftward>: continue the existing <sky / studio wall / environment> seamlessly to create a calm empty area in the <top 30% / left 45%> reserved for headline copy (no objects there).`
+4. **Continue adjacent edges**: `Extend <downward>: continue the <outfit / table / ground> naturally to the frame edge.`
+5. **Optional depth framing**: `Add 2–3 softly out-of-focus <leaves / bokeh / droplets> near the bottom corners.`
+6. **Clean boundary**: `No text, no logo, no watermark.`
+
+## 5. Day-to-Night & Targeted Relighting Recipes
+
+- **Daytime Photo → Night Scene** *(attach `@day_photo`)*:
+  > `Edit @day_photo into the same scene at night, about an hour after sunset. Keep the exact camera, framing, and every object in place. Switch ON <list each fixture and its color>; each fixture casts its own realistic pool of light and reflections on surrounding surfaces. Deep blue-black night sky. Output the full photo.`
+- **Switch Off / Recolor a Single Light Source** *(attach `@night_scene`)*:
+  > `Edit @night_scene. Switch OFF only <specific fixture, e.g., the warm pendant lamp above the bar> (OR change only its light color to <cool cyan #38BDF8>). <If switching OFF: It becomes an unlit fixture, and every bit of light it cast disappears — its glow, halo, light pool on nearby walls/floor, and reflections on wet or glossy surfaces.> Every other light source stays exactly at its original brightness and color. Same camera, framing, objects, and pixel positions.`
